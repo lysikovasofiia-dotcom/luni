@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luni | L’Antico Splendore della Città di Marmo</title>
+    <style>
+        :root {
+            --primary: #1a1a1a;
+            --accent: #c5a021; /* Oro antico */
+            --text: #2c3e50;
+            --light-bg: #f9f7f2;
+        }
+        
+        /* Impostazioni generali per una lettura facilitata */
+        body { 
+            font-family: 'Georgia', serif; 
+            line-height: 1.8; 
+            color: var(--text); 
+            margin: 0; 
+            padding: 0; 
+            background: #fff;
+            font-size: 1.2rem; /* Scrittura più grande */
+        }
+
+        header { 
+            background: var(--primary); 
+            color: white; 
+            padding: 3rem 0; 
+            text-align: center; 
+            border-bottom: 5px solid var(--accent); 
+        }
+
+        header h1 { font-size: 3.5rem; margin: 0; letter-spacing: 8px; font-weight: normal; }
+        header p { font-size: 1.3rem; letter-spacing: 3px; color: var(--accent); }
+
+        nav { 
+            background: #f1f1f1; 
+            padding: 20px; 
+            text-align: center; 
+            position: sticky; 
+            top: 0; 
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav a { 
+            margin: 0 20px; 
+            text-decoration: none; 
+            color: var(--primary); 
+            font-weight: bold; 
+            text-transform: uppercase; 
+            font-size: 1rem; 
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        nav a:hover { color: var(--accent); }
+
+        .hero { 
+            height: 550px; 
+            background: var(--primary) url('brochure.png') center/contain no-repeat; 
+            display: flex; 
+            align-items: flex-end; 
+            justify-content: center;
+        }
+
+        .hero-overlay { 
+            background: rgba(0,0,0,0.75); 
+            width: 100%; 
+            padding: 30px; 
+            text-align: center; 
+            color: white; 
+        }
+
+        .container { max-width: 1000px; margin: auto; padding: 40px 20px; }
+
+        section { padding: 50px 0; border-bottom: 1px solid #eee; }
+
+        h2 { font-size: 2.2rem; color: var(--primary); border-bottom: 2px solid var(--accent); display: inline-block; margin-bottom: 30px; }
+        h3 { font-size: 1.6rem; color: var(--accent); margin-top: 30px; }
+
+        /* Galleria Immagini */
+        .gallery-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+            gap: 20px; 
+            margin: 40px 0; 
+        }
+
+        .img-card { 
+            border-radius: 8px; 
+            overflow: hidden; 
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15); 
+            background: #000; 
+        }
+
+        .img-card img { width: 100%; height: 350px; object-fit: contain; display: block; }
+        .img-card.cover img { object-fit: cover; }
+        .img-caption { background: #fff; padding: 15px; text-align: center; font-weight: bold; font-size: 1.1rem; }
+
+        /* Box Informative */
+        .info-box { 
+            background: var(--light-bg); 
+            padding: 35px; 
+            border-radius: 10px; 
+            margin: 25px 0; 
+            border-left: 8px solid var(--accent);
+        }
+
+        .lang-section { display: none; }
+        .lang-section.active { display: block; animation: fadeIn 0.8s; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        footer { background: var(--primary); color: white; text-align: center; padding: 50px; margin-top: 60px; font-size: 1.1rem; }
+        
+        strong { color: var(--primary); }
+
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.5rem; }
+            body { font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>LVNI</h1>
+    <p>L’Antico Splendore della Città di Marmo</p>
+</header>
+
+<nav>
+    <a onclick="showLang('it')">Italiano</a>
+    <a onclick="showLang('en')">English</a>
+    <a onclick="showLang('fr')">Français</a>
+    <a onclick="showLang('de')">Deutsch</a>
+    <a onclick="showLang('es')">Español</a>
+</nav>
+
+<div class="hero">
+    <div class="hero-overlay">
+        <h2 id="hero-text" style="color: white; border: none; margin: 0; font-size: 2.5rem;">Dove la Pietra incontra l’Orizzonte</h2>
+    </div>
+</div>
+
+<div class="container">
+
+    <!-- SEZIONE ITALIANO -->
+    <div id="it" class="lang-section active">
+        <section>
+            <h2>Un’Esperienza Sensoriale</h2>
+            <p>Luni non è solo un sito archeologico, è un’esperienza sensoriale. Incastonata in un anfiteatro naturale unico, la città offre un viaggio millenario dove la pietra eterna incontra il respiro del mare.</p>
+            
+            <div class="info-box">
+                <ul>
+                    <li><strong>Le Alpi Apuane:</strong> Le "montagne bianche" che svettano alle spalle degli scavi, la sorgente eterna del marmo statuario.</li>
+                    <li><strong>Il Respiro del Mare:</strong> A pochi passi dal litorale, l'area gode della brezza del Tirreno che mitiga il clima tutto l'anno.</li>
+                    <li><strong>I Vigneti di Vermentino:</strong> Una distesa verde che abbraccia le rovine, dove si produce il celebre vino DOC dei Colli di Luni.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>Geografia</h2>
+            <p>Il territorio comunale di Luni si trova ai piedi delle <strong>Alpi Apuane</strong>, nell’estrema propaggine della Riviera di Levante, in prossimità del confine con la Toscana.</p>
+            <p>Luni è il primo comune della Liguria ad aver aderito al programma <strong>“Man and Biosphere” dell’UNESCO</strong>, entrando a far parte della Riserva di Biosfera dell’Appennino Tosco-Emiliano.</p>
+        </section>
+
+        <!-- GALLERIA IMMAGINI -->
+        <div class="gallery-grid">
+            <div class="img-card cover"><img src="anfiteatro.png"><div class="img-caption">L'Anfiteatro Romano</div></div>
+            <div class="img-card"><img src="mosaico.jpg"><div class="img-caption">Mosaico con Oceano</div></div>
+            <div class="img-card"><img src="loricato.jpg"><div class="img-caption">Loricato Magni Griffi</div></div>
+            <div class="img-card"><img src="statua_femminile.jpg"><div class="img-caption">Statua Femminile</div></div>
+        </div>
+
+        <section>
+            <h2>Storia</h2>
+            <p>Luni fu fondata dai Romani nel <strong>177 a.C.</strong> alla foce del fiume Magra. Divenne una colonia prospera e un porto strategico di grande importanza, celebre soprattutto per l’esportazione del marmo bianco.</p>
+            <p>Raggiunse il massimo splendore durante l’età imperiale romana, per poi declinare a causa di terremoti, dell’insabbiamento del porto e delle invasioni barbariche. Nel 1204 la sede vescovile fu trasferita a Sarzana.</p>
+        </section>
+
+        <section>
+            <h2>Mezzi di trasporto</h2>
+            <div class="info-box">
+                <p><strong>Treno:</strong> La stazione di Luni si trova sulla linea Genova–Pisa, a pochi passi dal parco archeologico.</p>
+                <p><strong>Auto:</strong> Autostrada A12 (Genova–Livorno); uscita consigliata <strong>Carrara</strong> (5-10 km dal sito).</p>
+                <p><strong>Autobus:</strong> Linee locali gestite da ATC da Sarzana, Marinella e Fiumaretta.</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- SEZIONE SPAGNOLO (ESPAÑOL) -->
+    <div id="es" class="lang-section">
+        <section>
+            <h2>Geografía</h2>
+            <p>El municipio de Luni está situado a los pies de los Alpes Apuanos, cerca de la frontera con la región de Toscana. Es parte de la <strong>Reserva de la Biosfera de la UNESCO</strong>.</p>
+            <h2>Historia</h2>
+            <p>Fundada en el año 177 a. C., Luni fue un puerto estratégico famoso por la exportación de mármol blanco. Alcanzó su máximo esplendor durante la época imperial romana.</p>
+            <h2>Transporte</h2>
+            <p>Accesible en tren (estación de Luni), coche (A12 salida Carrara) o autobús local ATC.</p>
+        </section>
+    </div>
+
+    <!-- SEZIONE INGLESE (ENGLISH) -->
+    <div id="en" class="lang-section">
+        <section>
+            <h2>Geography & History</h2>
+            <p>Luni is located at the foot of the Apuan Alps. Founded by the Romans in 177 BC, it was a famous port for white marble export. It is now a <strong>UNESCO Biosphere Reserve</strong>.</p>
+            <h2>How to get there</h2>
+            <p>Train: Luni Station. Car: A12 motorway, exit Carrara. Bus: ATC lines from Sarzana.</p>
+        </section>
+    </div>
+
+    <!-- SEZIONE FRANCESE (FRANÇAIS) -->
+    <div id="fr" class="lang-section">
+        <section>
+            <h2>Géographie et Histoire</h2>
+            <p>Luni a été fondée en 177 av. J.-C. Elle était célèbre pour son port et l'exportation du marbre blanc des Alpes Apuanes.</p>
+            <h2>Transport</h2>
+            <p>Train: Gare de Luni. Voiture: Autoroute A12, sortie Carrara.</p>
+        </section>
+    </div>
+
+    <!-- SEZIONE TEDESCO (DEUTSCH) -->
+    <div id="de" class="lang-section">
+        <section>
+            <h2>Geografie und Geschichte</h2>
+            <p>Luni wurde 177 v. Chr. von den Römern gegründet und war berühmt für den Export von weißem Marmor. Heute ist es Teil des <strong>UNESCO-Programms</strong>.</p>
+            <h2>Anreise</h2>
+            <p>Zug: Bahnhof Luni. Auto: Autobahn A12, Ausfahrt Carrara.</p>
+        </section>
+    </div>
+
+</div>
+
+<footer>
+    <p>&copy; 2024 Luni - L’Antico Splendore della Città di Marmo</p>
+    <p><small>Un viaggio tra Archeologia, Storia e Natura</small></p>
+</footer>
+
+<script>
+    function showLang(langId) {
+        document.querySelectorAll('.lang-section').forEach(s => s.classList.remove('active'));
+        document.getElementById(langId).classList.add('active');
+        
+        const heroText = document.getElementById('hero-text');
+        const titles = {
+            'it': 'Dove la Pietra incontra l’Orizzonte',
+            'es': 'Donde la piedra se encuentra con el horizonte',
+            'en': 'Where Stone meets the Horizon',
+            'fr': 'Où la pierre rencontre l’horizon',
+            'de': 'Wo der Stein auf den Horizont trifft'
+        };
+        heroText.innerText = titles[langId];
+        window.scrollTo(0, 500);
+    }
+</script>
+
+</body>
+</html>
